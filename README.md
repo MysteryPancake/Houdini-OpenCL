@@ -1290,11 +1290,11 @@ The number of workitems stays the same though, so it's only useful when both geo
 
 ## Tuples
 
-Here's some notes from Igor Elovikov about tuples.
-
-With @-binding syntax, the preprocessor parses the number after the type as the tuple size:
+The notes below are mostly from Igor Elovikov. Thanks for the help with this!
 
 ### @-bindings version
+
+When defining an attribute's type, the preprocessor parses the number after the type as the tuple size:
 
 ```cpp
 // Bind an attribute as 32 sized float tuple
