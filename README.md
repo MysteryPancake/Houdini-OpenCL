@@ -1292,7 +1292,9 @@ The number of workitems stays the same though, so it's only useful when both geo
 
 Here's some notes from Igor Elovikov about tuples.
 
-When using @-binding syntax, the preprocessor parses the number after the type as the tuple size:
+With @-binding syntax, the preprocessor parses the number after the type as the tuple size:
+
+### @-bindings version
 
 ```cpp
 // Bind an attribute as 32 sized float tuple
@@ -1326,7 +1328,9 @@ For example, binding `@P` with automatic size:
 }
 ```
 
-Without @-binding syntax, it gets bound as a third argument in the kernel:
+### Plain OpenCL version
+
+With plain OpenCL syntax, it gets bound as a third argument in the kernel:
 
 ```cpp
 // Assumes @P was bound with size 0 on the bindings tab
@@ -1364,7 +1368,7 @@ You can to include this file with `#include <matrix.h>` to use matrix operations
 
 ### Creating a matrix
 
-You can create a matrix by declaring a variable with no value. You might want to fill it with zeroes or identity afterwards.
+You can create a matrix by declaring a variable with no value. You might want to fill it with zeroes or identity afterwards:
 
 ```cpp
 // Create a 3x3 matrix called mat
@@ -1399,7 +1403,7 @@ typedef fpreal16 mat4;
 - All matrix types are derived from `fpreal`, so they all have [variable precision](#precision).
 - `mat2` and `mat4` are vector types, but `mat3` and `mat32` are arrays of vectors.
 
-Since `mat3` and `mat32` are array types, they are accessed differently.
+Since `mat3` and `mat32` are array types, they are accessed differently:
 
 ```cpp
 // Accessing mat2 entries (float4 type)
