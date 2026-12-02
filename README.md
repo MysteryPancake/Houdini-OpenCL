@@ -1290,7 +1290,7 @@ The number of workitems stays the same though, so it's only useful when both geo
 
 ## Tuples
 
-I don't understand tuples yet, but here's some notes from Igor Elovikov.
+Here's some notes from Igor Elovikov about tuples.
 
 When using @-binding syntax, the preprocessor parses the number after the type as the tuple size:
 
@@ -1325,6 +1325,31 @@ For example, binding `@P` with automatic size:
     printf("%d\n", @P.tuplesize); // 3
 }
 ```
+
+Without @-binding syntax, it gets bound as a third argument in the kernel:
+
+```cpp
+// Assumes @P was bound with size 0 on the bindings tab
+kernel void kernelName( 
+    int P_length,
+    int P_tuplesize,
+    global float * restrict P
+)
+{
+    int id = get_global_id(0);
+    
+    // Only print on the first workitem to prevent spam
+    if (id != 0) return;
+
+    printf("%d\n", P_tuplesize); // 3
+}
+```
+
+<table>
+  <tr>
+    <th><a href="./hips/tuples.hiplc">Download the HIP file!</a></th>
+  </tr>
+</table>
 
 ## Matrices
 
